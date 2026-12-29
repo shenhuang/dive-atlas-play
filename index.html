@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#052336">
+<link rel="icon" href="data:,">
+<title>Dive Atlas · 潜境</title>
+<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--mint:#85ffdf;--line:#d0fff832;--pad:clamp(26px,5.2vw,100px);color-scheme:dark;font:16px Arial,"Microsoft YaHei UI","PingFang SC",sans-serif;color:#f4fcff;background:#041c2b}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;user-select:none}
+canvas#ocean,#menu,#game,#look,#boot{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#boot{display:grid;place-items:center;background:#061f2b;color:var(--mint);letter-spacing:3px;text-align:center;padding:20px}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:none;border:none;padding:0;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+button:active{transform:scale(.965)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+svg{flex:none;vertical-align:middle}
+header,.actions,.logo,.buttons,.location,#stats,#stats span,nav,#topRight,#topLeft,.gauges{display:flex;align-items:center}
+header{position:absolute;top:calc(4.5vh + env(safe-area-inset-top));left:var(--pad);right:var(--pad);justify-content:space-between}
+.logo{font-weight:800;font-size:21px;letter-spacing:3px;gap:6px;text-shadow:0 2px 10px #00334950}
+.logo b{font-weight:400;letter-spacing:3.4px}
+.logo svg{margin-right:6px}
+.actions,#topRight{gap:12px}
+.round,.outline,.subtle,.primary{border-radius:48px;border:1px solid #edfffc55;height:46px;padding:0 20px;background:#051d2c36;backdrop-filter:blur(10px);font-size:15px}
+.round{width:46px;padding:0}
+.subtle{margin-right:4px}
+.round.active,.outline:hover,.round:hover,.subtle:hover{background:#76ffda24;border-color:var(--mint);color:var(--mint)}
+.buttons{gap:14px;flex-wrap:wrap}
+.primary,.outline{height:52px;font-size:16px;padding:0 26px;letter-spacing:.04em}
+.primary{background:var(--mint);color:#032931;border-color:transparent;font-weight:bold}
+.primary:hover{background:#b2ffec}
+#look{cursor:grab;background:radial-gradient(ellipse at center,transparent 49%,#00111d59)}
+#look:active{cursor:grabbing}
+#game{font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000b}
+#game>*:not(#look,#topRight,#touch){pointer-events:none}
+#topLeft,#topRight,#compass{position:absolute;top:max(24px,env(safe-area-inset-top))}
+#topLeft{left:3vw;gap:16px;font-size:17px}
+#timer{font-family:monospace}
+#topRight{right:3vw}
+#compass{left:50%;transform:translateX(-50%);text-align:center;width:216px}
+#bearing{font-size:17px}
+#ticks{height:11px;margin-top:6px;background:repeating-linear-gradient(90deg,#fff9 0 1px,transparent 1px 12px);mask-image:linear-gradient(90deg,transparent,black,transparent)}
+#ticks:after{content:'';width:2px;height:16px;display:block;margin:auto;background:var(--mint)}
+#reticle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:#ffffffb0;box-shadow:0 1px 5px #0115}
+#warning,#hint{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font-size:15px;padding:8px 16px;background:#001b28b5;border-radius:16px;max-width:90%;width:max-content}
+#warning{top:16%;color:#ffdf8f}
+#hint{bottom:23%}
+#warning:empty,#hint:empty{display:none}
+#hud,#keys{position:absolute;bottom:5%;background:#03192399;border:1px solid var(--line);border-radius:18px;padding:16px 20px;backdrop-filter:blur(9px)}
+#hud{left:3vw;min-width:330px}
+.gauges{gap:22px;font-size:13px}
+.gauges strong{display:block;font-size:28px;letter-spacing:.03em;margin-top:4px}
+.gauges span{line-height:1.25;display:grid;grid-template-columns:auto auto;column-gap:5px;align-items:baseline}
+.gauges strong{grid-column:1}
+.meter,#lungs{height:3px;background:#ffffff30;border-radius:5px;margin:9px 0}
+.meter i,#lungs i{display:block;height:100%;background:var(--mint)}
+#detail{font-size:14px;line-height:1.65;white-space:pre}
+#lungs{height:2px;margin-bottom:0}
+#lungs i{background:#adceff}
+#keys{right:3vw;display:grid;gap:9px;font-size:14px}
+kbd{border:1px solid #ffffff60;display:inline-block;font:13px monospace;text-align:center;border-radius:4px;min-width:22px;padding:2px 5px}
+#touch{display:none}
+dialog{position:fixed;max-height:90dvh;width:min(540px,94vw);padding:32px 30px;border:1px solid var(--line);background:#051e2bf5;color:inherit;border-radius:22px;box-shadow:0 26px 120px #00122290;user-select:text;overscroll-behavior:contain}
+dialog::backdrop{background:#00101e84;backdrop-filter:blur(9px)}
+#close{position:absolute;right:20px;top:18px;width:36px;height:36px}
+.eyebrow{color:var(--mint);font-size:13px}
+h2{margin:14px 0 22px;font-size:29px}
+p{color:#deeff3;line-height:1.75;margin:14px 0}
+a{color:var(--mint);text-underline-offset:4px}
+label{display:block;margin:10px 0}
+input,textarea,select{padding:9px;background:#092d3c;border:1px solid var(--line);border-radius:8px;max-width:100%;min-width:0}
+.note,dialog small{color:#adbdc6;font-size:14px;line-height:1.55}
+dialog .buttons{margin-top:22px;gap:10px}
+dialog button.primary,dialog button.outline{font-size:15px;height:45px;padding:0 19px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.row b{color:var(--mint);font-size:15px}
+.profile{width:100%;height:90px;margin-top:16px;overflow:visible}
+@media (pointer:coarse),(max-width:850px){
+ #keys{display:none}
+ #touch{display:block;pointer-events:none}
+ #stick,#pad{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));touch-action:none;pointer-events:auto}
+ #stick{left:max(6vw,env(safe-area-inset-left));width:122px;height:122px;border-radius:50%;border:1px solid #ffffff80;background:#00162655}
+ #stick i{position:absolute;width:48px;height:48px;border-radius:50%;background:#9debd95c;outline:1px solid #dffffcb8;top:36px;left:36px}
+ #pad{right:max(4vw,env(safe-area-inset-right));display:grid;grid-template-columns:auto auto;gap:8px}
+ #pad button{border-radius:28px;height:47px;min-width:64px;padding:0 12px;font-weight:bold;background:#021a2d94;border:1px solid #e1ffff6e;font-size:14px}
+ #pad button.pressed,#pad button:active{color:#032332;background:var(--mint)}
+ #pad button:last-child{grid-column:1/-1}
+ #hud{top:calc(62px + env(safe-area-inset-top));bottom:auto;left:4vw;padding:10px 14px;min-width:0}
+ .gauges{gap:14px;font-size:12px}
+ .gauges strong{font-size:20px;display:inline-block}
+ #detail{font-size:12px}
+ #warning{top:calc(220px + env(safe-area-inset-top))}
+ #hint{bottom:calc(205px + env(safe-area-inset-bottom));font-size:13px}
+ #area{display:none}
+ #compass{width:102px}
+ #topRight,#topLeft,#compass{top:calc(12px + env(safe-area-inset-top))}
+ #topLeft{top:calc(20px + env(safe-area-inset-top));left:4vw}
+ #topRight{gap:7px}
+ #topRight .round{width:36px;height:36px}
+}
+@media(max-width:760px){
+ :root{--pad:5vw}
+ header{top:calc(18px + env(safe-area-inset-top))}
+ .logo,.logo b{font-size:15px;letter-spacing:1.8px;gap:3px}
+ .logo svg{width:32px;margin-right:4px}
+ .actions{gap:7px}
+ .actions button{width:36px;height:36px;padding:0;font-size:0;gap:0;margin:0}
+ .actions svg{width:18px}
+ .buttons{gap:10px}
+ .buttons button{height:46px;padding:0 19px;font-size:15px;gap:8px}
+ dialog{padding:26px 20px}
+}
+@media(max-height:590px) and (orientation:landscape){
+ header{top:max(8px,env(safe-area-inset-top))}
+ header .round,header .subtle{height:35px}
+ header .round{width:35px}
+ .buttons button{height:38px;padding:0 16px;font-size:14px}
+ #hud{top:45px;transform:scale(.84);transform-origin:left top}
+ #warning{top:21%;margin-left:8%}
+ #hint{bottom:8%;max-width:46vw}
+ #pad,#stick{bottom:max(12px,env(safe-area-inset-bottom))}
+ #pad button{height:42px}
+}
+@media(max-height:360px){#eng,#detail,#lungs{display:none}}
+@media(max-width:365px){.buttons button{padding:0 13px}#pad{gap:5px}#stick{left:3vw}#pad button{min-width:56px;padding:0 9px}}
+#game.minimal :is(#hud,#keys,#topLeft,#compass,#hint,#reticle){display:none}
+@media(pointer:fine){#game.minimal #topRight{display:none}}
+
+:root{--pad:clamp(24px,3.6vw,72px);--dock:clamp(148px,18vh,200px)}
+#menu{background:#041523;isolation:isolate}
+#map{position:absolute;inset:0 0 calc(var(--dock)*.6 + 40px);overflow:hidden;cursor:grab;touch-action:none}
+#map:active{cursor:grabbing}
+#map:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#020e1bd4,transparent 24%,transparent 76%,#041523),radial-gradient(ellipse at 50% 42%,transparent 44%,#020e1982)}
+.chart{position:absolute;background-size:100% 100%;background-repeat:no-repeat}
+.chart:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#b0f2ff11 1px,transparent 1px),linear-gradient(to bottom,#b0f2ff11 1px,transparent 1px);background-size:8.33333333% 16.6666667%}
+.oceanLabel{position:absolute;transform:translate(-50%,-50%);font:14px 'PingFang SC',sans-serif;color:#c3e6f47d;letter-spacing:9px;text-align:center;pointer-events:none}
+.oceanLabel small{display:block;font:italic 13px Georgia,serif;letter-spacing:2px;margin-top:5px;white-space:nowrap}
+header{top:clamp(18px,3.8vh,42px);pointer-events:none}
+.actions{pointer-events:auto}
+.logo>span{border-left:1px solid #92beb870;font-size:15px;font-weight:500;letter-spacing:.13em;padding-left:21px;margin-left:13px;color:#e1eced}
+.site{position:absolute;display:block;z-index:1;--pin:#f1fcff;--dx:38px;--dy:32px;color:var(--pin);text-align:left;line-height:1.2;--x:var(--dx);--y:var(--dy);transform:translate(var(--x),calc(var(--y) - 50%))}
+.site.left{--x:calc(-100% - var(--dx))}
+.site.up{--y:calc(-1*var(--dy))}
+.anchor{position:absolute;left:calc(-1*var(--dx));top:calc(50% - var(--y));width:1px;height:1px}
+.site.left .anchor{left:auto;right:calc(-1*var(--dx))}
+.site:hover,.site:focus-visible,.site[aria-pressed=true]{--pin:#6fffd7;z-index:2}
+.site:focus-visible .pinText{outline:2px solid var(--pin);outline-offset:5px}
+.site i{position:absolute;width:11px;height:11px;left:-5px;top:-5px;border-radius:50%;background:var(--pin);box-shadow:0 0 10px 1px #91ffffa3,0 0 0 4px #0624368f}
+.site i:before,.site i:after{content:"";position:absolute;inset:-5px;border:1px solid var(--pin);border-radius:50%;opacity:.7}
+.site[aria-pressed=true] i:after{inset:-14px;opacity:.5;box-shadow:0 0 15px #6fffd77d,inset 0 0 15px #6fffd744}
+.site svg{position:absolute;width:var(--dx);height:var(--dy);left:0;top:0;overflow:visible;stroke:var(--pin);stroke-width:1.2;fill:none;filter:drop-shadow(0 1px 2px #032234);transform:scaleY(-1)}
+.site.up svg{top:auto;bottom:0;transform:none}
+.site.left svg{left:auto;right:0;transform:scale(-1)}
+.site.left.up svg{transform:scaleX(-1)}
+.pinText{display:flex;flex-direction:column;align-items:flex-start;padding:8px 11px;gap:5px;text-shadow:0 1px 5px #010d17,0 1px 14px #011122;font-size:clamp(16px,1.32vw,23px);letter-spacing:.06em;border-radius:8px}
+.site.left .pinText{align-items:flex-end}
+.pinText small{font-size:12px;font-weight:500;color:#d4e6ec;letter-spacing:.12em}
+.site:hover .pinText,.site[aria-pressed=true] .pinText{background:#031924cc;box-shadow:0 5px 24px #00152040}
+.site[aria-pressed=true] .pinText{box-shadow:0 0 0 1px #80ffe488,0 5px 24px #00152040}
+.site:not([aria-pressed=true])[data-site=reef] i{display:none}
+.site[data-site=hole]:has(~[data-site=reef][aria-pressed=true]) i{display:none}
+.site svg{pointer-events:stroke}
+.anchor:before{content:"";position:absolute;width:30px;height:30px;left:-15px;top:-15px}
+.site[data-site=reef] .anchor:before,.site[data-site=hole] .anchor:before{display:none}
+.site[data-site=reef] i:before,.site[data-site=hole] i:before{inset:-8px}
+header,#mapTools,#intro,footer{z-index:3}
+#mapTools{position:absolute;right:var(--pad);bottom:calc(var(--dock) + 80px);display:grid;background:#051c2ccc;border:1px solid var(--line);border-radius:12px}
+#mapTools button{width:40px;height:40px}
+#mapTools button+button{border-top:1px solid var(--line)}
+#mapTools button:disabled{opacity:.38;cursor:default}
+#mapTools button:hover:not(:disabled),footer button:hover,#brief:hover{color:var(--mint)}
+#attribution{position:absolute;bottom:calc(var(--dock) + 70px);left:var(--pad);color:#c9ecf187;font-size:11px;letter-spacing:.03em;pointer-events:none}
+#intro{position:absolute;left:var(--pad);right:var(--pad);bottom:50px;display:grid;grid-template-columns:27% 1fr 1.16fr .86fr;align-items:center;height:var(--dock);background:linear-gradient(110deg,#0e3346,#081f30 90%);border:1px solid #99d7e237;border-radius:20px;overflow:hidden;box-shadow:0 16px 60px #00101d80}
+#preview{height:100%;mask-image:linear-gradient(90deg,black 65%,transparent)}
+#preview canvas{position:static;width:100%;height:100%;display:block}
+.identity{margin-left:3%}
+.location{color:#a6c6d2;display:flex;font-size:13px;letter-spacing:.07em;gap:6px}
+.location svg{width:15px;height:17px;color:var(--mint)}
+h1{font-size:clamp(26px,2.5vw,46px);font-weight:600;letter-spacing:.045em;margin:9px 0 4px;line-height:1.25}
+#eng{font-size:14px;letter-spacing:.07em;color:#adccd9}
+.conditions{display:grid;gap:18px;justify-content:center;border-inline:1px solid #c2eff52b}
+#stats{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+#stats span{font-size:13px;gap:3px}
+#stats b{font-size:16px;font-weight:500}
+#stats svg{color:#a5cdd8;width:18px;margin-right:4px}
+#weather{display:flex;padding:3px;gap:1px;border:1px solid var(--line);border-radius:10px;background:#02132188}
+#weather button{gap:6px;font-size:14px;padding:8px clamp(9px,1.1vw,24px);border-radius:7px;color:#b8d1db}
+#weather svg,#brief svg{width:17px;height:17px}
+#weather button[aria-pressed=true]{background:#1c4651;color:var(--mint);box-shadow:0 0 0 1px #81ffe330}
+#weather button:hover{color:white}
+.launch{display:grid;justify-items:center;gap:13px}
+#start{font-size:17px;border-radius:11px;height:52px;min-width:74%;gap:22px}
+#brief{color:#c0d8df;font-size:14px;gap:7px;padding:2px 6px}
+footer{position:absolute;bottom:0;height:50px;left:var(--pad);right:var(--pad);display:flex;align-items:center;color:#b4d2de;gap:12px;font:12px 'SFMono-Regular',monospace;letter-spacing:.05em}
+footer button{padding:5px}
+footer svg{width:15px}
+#position{margin-left:auto;white-space:pre}
+@media(max-width:1060px){
+ #intro{grid-template-columns:22% 1fr 1.35fr .85fr}
+ #start{gap:12px;min-width:0;padding:0 18px}
+ #weather button{padding:7px 9px}
+ .location{font-size:12px}
+}
+@media(max-width:850px){
+ #intro{grid-template-columns:1fr 1.2fr .78fr;padding:0 14px}
+ #preview{display:none}
+ #weather svg{display:none}
+ #weather button{flex:1}
+ #stats b{font-size:14px}
+ #stats svg{margin:0}
+ #start{font-size:15px;padding:0 12px}
+}
+@media(max-width:700px){
+ :root{--dock:218px;--pad:16px}
+ .logo>span,#attribution,.launch svg{display:none}
+ #intro{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:12px;padding:18px;bottom:43px}
+ .conditions{grid-column:1/3;grid-row:2;border:none;gap:10px;justify-content:stretch}
+ #weather svg{display:block}
+ .launch{justify-self:end;gap:8px}
+ .identity{margin-left:0}
+ #eng{font-size:12px}
+ #mapTools{bottom:285px}
+ #position{font-size:10px;letter-spacing:0}
+ .site{--dx:25px;--dy:26px}
+}
+@media(max-height:630px){
+ :root{--dock:120px}
+ #intro{bottom:35px}
+ footer{height:35px}
+ #mapTools{bottom:165px}
+ #attribution{display:none}
+ h1{font-size:24px}
+ .logo>span{display:none}
+}
+#survey{display:flex;align-items:center;gap:18px;margin:12px auto 20px;font-size:14px}
+#survey canvas{width:48%;height:auto;cursor:crosshair;outline:1px solid var(--line)}
+#survey canvas:focus-visible{outline:2px solid var(--mint)}
+#survey p{margin:6px 0;line-height:1.5}
+#survey output{display:block;font:14px/1.5 monospace;white-space:pre;color:#ffdea6;margin:10px 0}
+#survey small{font-size:12px}
+#panel .eyebrow{letter-spacing:.18em;font-size:13px;max-width:90%;text-transform:uppercase}
+@media(max-width:700px){
+ .site[data-site=kelp],.site[data-site=wreck]{--dy:86px;--dx:14px}
+ .site[data-site=anemone]{--dy:65px;--dx:17px}
+ .pinText{padding:6px;font-size:13px;gap:4px}
+ .pinText small{font-size:10px}
+ .site svg path{vector-effect:non-scaling-stroke}
+ .site i{scale:.78}
+ .chart{box-shadow:0 0 64px 10px #113a4e}
+}
+@media(max-height:490px) and (orientation:landscape){
+ header{top:5px}
+ #mapTools{bottom:150px}
+ #stats{gap:8px}
+ #mapTools button{width:32px;height:31px}
+ #map{top:40px;bottom:138px}
+ .site{--dx:20px;--dy:25px}
+ .pinText{font-size:13px;gap:2px;padding:5px}
+ .pinText small{font-size:10px}
+ .oceanLabel{display:none}
+}
+#look{cursor:crosshair}
+.tuning{border-top:1px solid var(--line);margin-top:22px;padding-top:4px;font-size:15px}
+.tuning label{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0 8px}
+.tuning input{width:100%;padding:0;accent-color:var(--mint);cursor:pointer;grid-column:1/-1;margin:0;height:20px}
+.tuning output{color:var(--mint);font-variant-numeric:tabular-nums}
+.tuning .note{font-size:13px}
+#defaults{color:#adccd9;margin-top:8px;font-size:14px}
+#defaults:hover{color:var(--mint)}
+@media(max-width:760px){#settings{margin:0}}
+
+#credits{margin-left:16px;pointer-events:auto;padding:5px 0;color:#cde8eb;font-size:13px}
+#credits:hover,#credits:focus-visible{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.sources{font-size:14px;line-height:1.62;color:#c8dae0}
+.sources h3{font-size:16px;color:white;margin:22px 0 6px}
+.sources p{font-size:inherit;line-height:inherit;margin:6px 0}
+.sources ul{margin:7px 0;padding-left:18px}
+.sources li{margin:5px 0}
+</style>
+</head>
+<body>
+<canvas id="ocean" aria-label="第一人称潜水场景"></canvas>
+<div id="menu">
+ <div id="map" role="group" aria-label="世界潜点地图"><div class="chart"></div></div>
+ <header>
+  <div class="logo"><svg width="45" height="41" viewBox="0 0 48 44" fill="none"><path d="M3 28C20 27 27 5 45 7C35 9 25 38 3 28Z" fill="#87ffe0"/><path d="M5 23C13 22 22 8 31 8C18 6 15 13 5 23ZM12 34C27 34 32 19 42 17C34 24 31 42 12 34Z" fill="white"/></svg>DIVE <b>ATLAS</b><span>潜点地图</span></div>
+  <div class="actions">
+   <button id="settings" class="subtle" data-icon="tune" aria-label="海况与操作" title="海况与操作">海况与操作</button>
+   <button id="logs" class="subtle" data-icon="book">潜水日志</button>
+   <button id="sound" class="round" aria-label="环境声音" title="环境声音"></button>
+   <button id="help" class="round" data-icon="help" aria-label="操作指南" title="操作指南"></button>
+  </div>
+ </header>
+ <div id="mapTools">
+  <button id="zoomIn" data-icon="plus" aria-label="放大地图" title="放大地图"></button>
+  <button id="zoomOut" data-icon="minus" aria-label="缩小地图" title="缩小地图"></button>
+  <button id="reset" data-icon="focus" aria-label="重置地图" title="重置地图"></button>
+ </div>
+ <div id="attribution">SRTM15+ · GMT　/　Natural Earth<button id="credits">素材来源</button></div>
+ <section id="intro" aria-label="所选潜点">
+  <div id="preview"></div>
+  <div class="identity" aria-live="polite">
+   <div class="location"><span data-icon="pin"></span><span id="place"></span></div>
+   <h1 id="name"></h1>
+   <div id="eng"></div>
+  </div>
+  <div class="conditions">
+   <div id="stats">
+    <span data-icon="thermo" title="模拟水温"><b id="temp"></b>°C</span>
+    <span data-icon="eye" title="起点能见度"><b id="vis"></b> m</span>
+    <span data-icon="flow" title="背景流速"><b id="flow"></b> m/s</span>
+   </div>
+   <div id="weather" role="group" aria-label="海面天气">
+    <button data-icon="sun" data-sky="clear">晴朗</button>
+    <button data-icon="rain" data-sky="rain">降雨</button>
+    <button data-icon="storm" data-sky="storm">风暴</button>
+   </div>
+  </div>
+  <div class="launch">
+   <button id="start" class="primary">开始潜水<span data-icon="arrow"></span></button>
+   <button id="brief" data-icon="info">潜点简报</button>
+  </div>
+ </section>
+ <footer><button id="prev" aria-label="上一潜点" data-icon="prev"></button><span id="ordinal"></span><button id="next" aria-label="下一潜点" data-icon="next"></button><span id="position"></span></footer>
+</div>
+<div id="game" hidden>
+ <div id="look"></div>
+ <div id="compass"><small id="bearing"></small><div id="ticks"></div></div>
+ <div id="topLeft"><b id="area"></b><span id="timer"></span></div>
+ <div id="topRight">
+  <button class="round" id="torch" data-icon="torch" aria-label="潜灯 F"></button>
+  <button class="round" id="pause" data-icon="pause" aria-label="暂停"></button>
+ </div>
+ <div id="reticle"></div>
+ <div id="warning" role="status"></div>
+ <div id="hud">
+  <div class="gauges"><span>深度<strong id="depth"></strong> m</span><span>瓶压<strong id="bar"></strong> bar</span><span>模拟 NDL<strong id="ndl"></strong> min</span></div>
+  <div class="meter"><i id="air"></i></div>
+  <div id="detail"></div><div id="lungs"><i></i></div>
+ </div>
+ <div id="keys"><span><kbd>WASD</kbd> 踢蹼　鼠标环视　<kbd>F</kbd> 潜灯</span><span><kbd>E</kbd> 充气　<kbd>Q</kbd> 排气　<kbd>R</kbd> 平衡耳压</span><span><kbd>空格</kbd> 加深吸气　<kbd>C</kbd> 加深呼气</span></div>
+ <div id="touch"><div id="stick"><i></i></div><div id="pad">
+  <button data-act="Space">深吸</button><button data-act="KeyE">充气 ＋</button>
+  <button data-act="KeyC">深呼</button><button data-act="KeyQ">排气 －</button>
+  <button data-act="KeyR">平衡耳压</button>
+ </div></div>
+ <div id="hint"></div>
+</div>
+<dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="关闭"></button></dialog>
+<div id="boot">正在准备水下环境…</div>
+<script type="module" src="./play-b20a2d651e06b6.js"></script>
+</body>
+</html>
