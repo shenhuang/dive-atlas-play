@@ -342,6 +342,120 @@ footer svg{width:15px}
 }
 
 #tuningStatus:not(:empty){position:absolute;bottom:34%;left:50%;transform:translateX(-50%);background:#001b28c9;color:var(--mint);padding:8px 16px;border-radius:16px;white-space:nowrap;font-size:15px}
+
+.launchLinks{display:flex;align-items:center;justify-content:center;gap:6px}
+.launchLinks #explore{color:var(--mint);font-size:14px;gap:6px;padding:2px 5px}
+.launchLinks #explore:hover{color:white}
+.launchLinks #explore svg{width:17px;height:17px}
+#switchMode{padding:0 15px;gap:8px;font-size:14px;background:#001b286e}
+#switchMode:hover,#game[data-mode=explore] #switchMode{border-color:var(--mint);color:var(--mint)}
+#flight{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;align-items:baseline;justify-content:center;gap:8px 18px;flex-wrap:wrap;width:fit-content;max-width:90vw;background:#031923ab;padding:14px 22px;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(7px)}
+#flight strong{color:var(--mint)}
+#flight small{flex-basis:100%;text-align:center;white-space:nowrap}
+#game.minimal #flight,#game.recovering :is(#hud,#keys,#warning,#hint,#compass,#topLeft,#topRight,#reticle,#ladder){display:none}
+#game[data-mode=explore] #reticle{display:none}
+@media(max-width:1110px){
+ .launchLinks{gap:1px}
+ .launchLinks :is(#brief,#explore) svg{display:none}
+ .launchLinks :is(#brief,#explore){font-size:13px;padding:2px 4px}
+}
+@media(max-width:750px){
+ #switchMode{font-size:12px;height:36px;padding:0 11px}
+ #switchMode kbd,#flight small{display:none}
+ #flight{bottom:auto;top:110px;width:max-content}
+ .launchLinks :is(#brief,#explore){font-size:12px;padding:1px 3px}
+}
+@media(pointer:coarse){#game[data-mode=explore] #touch #pad{display:grid}}
+
+#panel.guideOpen{
+ width:min(1060px,94vw);max-height:94dvh;padding:0;border:1px solid #517978;border-radius:14px;
+ background:linear-gradient(105deg,#163d42,#0a2b33);box-shadow:0 28px 90px #0009;
+}
+#panel.guideOpen .eyebrow,#panel.guideOpen h2{display:none}
+#panel.guideOpen #close{top:12px;right:15px;border-color:#fffcdf66}
+#fieldGuide{color:#f7f1de}
+#fieldGuide .guideBar{height:59px;display:flex;align-items:center;gap:13px;padding:0 60px 0 23px}
+#fieldGuide .guideBar svg{color:#eed192}
+#fieldGuide .guideBar b{font-size:17px;letter-spacing:.01em}
+#fieldGuide .guideBar span{padding:2px 0 2px 17px;border-left:1px solid #fff4;color:#c9e0d7;font:14px Georgia,serif;letter-spacing:.06em}
+#fieldGuide .guidePages{
+ display:grid;grid-template-columns:1fr 1fr;background:#f7f3e6;color:#193943;
+ margin:0 10px 5px;border-radius:4px;box-shadow:0 2px 0 #b7ad93,0 3px 0 #fffeef,0 5px 0 #b6aa90,0 10px 15px #0006;
+}
+#fieldGuide figure,#fieldGuide article{margin:0;min-width:0;padding:clamp(22px,2.5vw,34px) clamp(24px,3vw,42px);display:flex;flex-direction:column}
+#fieldGuide figure{background:linear-gradient(90deg,#f8f3e8,#f2eee2 83%,#eadfcf 97%,#cdc3ae 100%);border-right:1px solid #9f968477}
+#fieldGuide article{background:linear-gradient(90deg,#e4ddcc,#fbf8ed 5%,#f5f2e7 98%);align-items:flex-start}
+#fieldGuide .guideCaption,#fieldGuide h4,#fieldGuide .guideTag{font:700 11px/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.145em}
+#fieldGuide .guideCaption{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;color:#44625e}
+#fieldGuide .guideCaption span:last-child{font:14px/1.25 monospace;letter-spacing:.05em}
+#fieldGuide .guideName{display:none}
+#fieldGuide #guideInspect{position:relative;width:100%;flex:1;min-height:216px;border:5px solid #fffdfa;background:#103640;color:white;box-shadow:0 2px 8px #35271442;cursor:zoom-in}
+#fieldGuide #guideInspect:focus-visible{outline-color:#26635d}
+#fieldGuide #guideInspect:active{transform:none}
+#fieldGuide .guidePhoto{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#fieldGuide #guideInspect span{position:absolute;right:9px;bottom:9px;border-radius:50%;padding:8px;background:#052d34bd;color:white}
+#fieldGuide #guideInspect:hover span{background:#052d34}
+#fieldGuide #guideInspect svg{display:block}
+#fieldGuide .enlarged{grid-template-columns:1fr}
+#fieldGuide .enlarged :is(article,.guideRegion,.plus){display:none}
+#fieldGuide .enlarged .guideName{display:block}
+#fieldGuide .enlarged figure{padding:14px 20px;background:#f7f3e6}
+#fieldGuide .enlarged .guideCaption{margin-bottom:10px}
+#fieldGuide .enlarged #guideInspect{cursor:zoom-out;height:clamp(200px,94dvh - 272px,645px);flex:none}
+#fieldGuide .enlarged .guidePhoto{object-fit:contain}
+#fieldGuide .enlarged figcaption{margin-top:10px;text-align:center}
+#fieldGuide .enlarged figcaption br{display:none}
+#fieldGuide figcaption,#fieldGuide .guideSources{color:#52615d;font:13px/1.6 Arial,sans-serif}
+#fieldGuide figcaption{margin-top:18px}
+#fieldGuide a{color:#285a5a}
+#fieldGuide a:focus-visible{outline-color:#245661}
+#fieldGuide .guideTag{padding:5px 9px;border:1px solid;border-radius:3px;color:#844126}
+#fieldGuide .inDive{color:#0c6460}
+#fieldGuide h3{font:normal clamp(27px,2.8vw,37px)/1.12 Georgia,serif;margin:14px 0 4px;letter-spacing:-.022em}
+#fieldGuide article i{display:block;color:#53675e;font:italic 18px/1.4 Georgia,serif}
+#fieldGuide h4{color:#26635d;margin:17px 0 4px}
+#fieldGuide p{font:16px/1.43 Georgia,serif;margin:0;color:inherit}
+#fieldGuide .guideTip{margin:18px 0 16px;border-left:3px solid #bb7946;padding-left:13px;font-style:italic;color:#5d4833}
+#fieldGuide .guideSources{margin-top:auto}
+#fieldGuide .guideBrowse{display:flex;align-items:center;justify-content:center;gap:24px;padding:20px}
+#fieldGuide .guideBrowse>button{width:42px;height:42px;border-radius:50%;border:1px solid #fff6}
+#guidePrev svg{transform:rotate(180deg)}
+#fieldGuide .guideStrip{display:grid;grid-template-columns:repeat(8,minmax(0,75px));gap:8px}
+#fieldGuide .guideStrip button{position:relative;background:#365759;aspect-ratio:1.4;border-radius:5px;opacity:.79}
+#fieldGuide .guideStrip img{width:100%;height:100%;object-fit:cover;border-radius:inherit;position:absolute}
+#fieldGuide .guideStrip span{position:absolute;bottom:2px;left:3px;color:white;text-shadow:0 1px 4px #000,0 0 3px #000;font:11px monospace}
+#fieldGuide .guideStrip button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px #0b333b,0 0 0 4px #ecc477}
+#fieldGuide .guideBrowse button:hover{opacity:1;background:#406761}
+@media(min-width:1080px) and (min-height:711px){
+ #fieldGuide .guidePages:not(.enlarged){min-height:496px}
+}
+@media(min-width:751px) and (max-height:710px){
+ #fieldGuide .guidePages:not(.enlarged){min-height:424px}
+ #fieldGuide .guideBar{height:48px}
+ #panel.guideOpen #close{top:6px}
+ #fieldGuide figure,#fieldGuide article{padding:18px 30px}
+ #fieldGuide h3{font-size:30px;margin:8px 0 2px}
+ #fieldGuide h4{margin:10px 0 3px}
+ #fieldGuide p{font-size:15px}
+ #fieldGuide .guideTip{margin:12px 0}
+ #fieldGuide .guideBrowse{padding:14px}
+ #fieldGuide .guideStrip{grid-template-columns:repeat(8,minmax(0,62px))}
+}
+@media(max-width:750px){
+ #fieldGuide .guidePages{display:block}
+ #fieldGuide figure,#fieldGuide article{padding:16px 20px;background:#f7f3e6}
+ #fieldGuide article{padding-top:0}
+ #fieldGuide #guideInspect{flex:none;height:clamp(150px,47vw,270px);min-height:0}
+ #fieldGuide .enlarged figcaption br{display:block}
+ #fieldGuide .guideCaption{margin-bottom:9px}
+ #fieldGuide figcaption{margin-top:9px}
+ #fieldGuide .guideBrowse{position:sticky;bottom:0;background:#123741;padding:12px;gap:10px}
+ #fieldGuide .guideBrowse>button{width:34px;height:34px;flex:none}
+ #fieldGuide .guideStrip{gap:6px}
+ #fieldGuide .guideStrip button{aspect-ratio:.7}
+ #fieldGuide .guideBar{padding-left:16px}
+ #fieldGuide .guideBar span{display:none}
+}
 </style>
 </head>
 <body>
@@ -384,7 +498,8 @@ footer svg{width:15px}
   </div>
   <div class="launch">
    <button id="start" class="primary">Start dive<span data-icon="arrow"></span></button>
-   <button id="brief" data-icon="info">Site briefing</button>
+   <div class="launchLinks"><button id="explore" data-icon="eye" title="Explore with a free camera">Explore</button>
+    <button id="brief" data-icon="info">Site briefing</button></div>
   </div>
  </section>
  <footer><button id="prev" aria-label="Previous dive site" data-icon="prev"></button><span id="ordinal"></span><button id="next" aria-label="Next dive site" data-icon="next"></button><span id="position"></span></footer>
@@ -394,6 +509,7 @@ footer svg{width:15px}
  <div id="compass"><small id="bearing"></small><div id="ticks"></div></div>
  <div id="topLeft"><b id="area"></b><span id="timer"></span></div>
  <div id="topRight">
+  <button class="outline" id="switchMode" title="Switch view (V)"><kbd>V</kbd><span>Explore</span></button>
   <button class="round" id="torch" data-icon="torch" aria-label="Dive light (F)"></button>
   <button class="round" id="pause" data-icon="pause" aria-label="Pause"></button>
  </div>
@@ -404,15 +520,16 @@ footer svg{width:15px}
   <div class="meter"><i id="air"></i></div>
   <div id="detail"></div><div id="lungs"><i></i></div>
  </div>
- <div id="keys"><span><kbd>WASD</kbd> Swim&ensp;Mouse to look&ensp;<kbd>F</kbd> Light</span><span><kbd>E</kbd> Inflate&ensp;<kbd>Q</kbd> Vent&ensp;<kbd>R</kbd> Equalize</span><span><kbd>Space</kbd> Inhale more&ensp;<kbd>C</kbd> Exhale more</span></div>
+ <div id="keys"><span><kbd>WASD</kbd> Swim&ensp;Mouse to look</span><span><kbd>Space</kbd> Inflate&ensp;<kbd>C</kbd> Vent BCD</span><span><kbd>E</kbd> Interact&ensp;<kbd>F</kbd> Light</span></div>
+ <div id="flight" hidden><strong>Explore</strong><span id="cameraDepth"></span><span id="travel"></span>
+  <small>WASD Move · Space / C Rise / descend · Shift Fast · Alt Slow</small>
+ </div>
  <div id="touch"><div id="stick"><i></i></div><div id="pad">
-  <button data-act="Space">Inhale</button><button data-act="KeyE">BCD +</button>
-  <button data-act="KeyC">Exhale</button><button data-act="KeyQ">BCD −</button>
-  <button data-act="KeyR">Equalize</button>
+  <button data-act="Space">BCD +</button><button data-act="KeyC">BCD −</button>
  </div></div>
  <div id="entryPanel">
   <div id="deckNote"></div>
-  <button id="interact"><kbd>G</kbd><span></span></button>
+  <button id="interact"><kbd>E</kbd><span></span></button>
   <button id="standUp"><kbd>X</kbd>Stand up</button>
  </div>
  <div id="ladder"></div>
@@ -421,6 +538,6 @@ footer svg{width:15px}
 </div>
 <dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="Close"></button></dialog>
 <div id="boot">Preparing the dive…</div>
-<script type="module" src="./play-9e9d54d7e64db1.js"></script>
+<script type="module" src="./play-e9d71aa2e6b254.js"></script>
 </body>
 </html>
