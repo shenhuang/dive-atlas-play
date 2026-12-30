@@ -89,7 +89,7 @@ dialog button.primary,dialog button.outline{font-size:15px;height:45px;padding:0
  #touch button.pressed,#touch button:active,#gyro[aria-pressed=true]{color:#032332;background:var(--mint)}
  #game[data-mode=explore] #flight{top:70px;bottom:auto;gap:6px 12px;font-size:12px;padding:7px 12px;white-space:nowrap;width:max-content}
  #flight small{display:none}
- #game:not([data-mode=swim],[data-mode=explore],[data-mode=deck]) #touch{display:none}
+ #game:not([data-mode=swim],[data-mode=explore],[data-mode=deck],[data-mode=roll],[data-mode=stride]) #touch{display:none}
  #hud{top:calc(62px + env(safe-area-inset-top));bottom:auto;left:4vw;padding:10px 14px;min-width:0}
  .gauges{gap:14px;font-size:12px}
  .gauges strong{font-size:20px;display:inline-block}
@@ -278,7 +278,7 @@ footer svg{width:15px}
 .sources li{margin:5px 0}
 
 #game[data-mode]:not([data-mode=swim]) :is(#keys,#hud,#pad,#timer,#torch,#warning){display:none}
-#game:is([data-mode=roll],[data-mode=climb],[data-mode=sit],[data-mode=rise]) :is(#reticle,#compass,#topLeft){display:none}
+#game:is([data-mode=roll],[data-mode=stride],[data-mode=climb],[data-mode=sit],[data-mode=rise]) :is(#reticle,#compass,#topLeft){display:none}
 #entryPanel,#ladder{position:absolute;left:50%;transform:translateX(-50%);max-width:95%;background:#031923c9;border:1px solid var(--line);border-radius:15px;backdrop-filter:blur(9px)}
 #entryPanel{bottom:9%;width:max-content;padding:12px 20px;display:flex;align-items:center;gap:14px;font-size:15px}
 #entryPanel button{pointer-events:auto;border-radius:22px;height:38px;gap:8px;padding:0 13px}
@@ -321,7 +321,8 @@ footer svg{width:15px}
  #flight{bottom:auto;top:110px;width:max-content}
  .launchLinks :is(#brief,#explore){font-size:12px;padding:1px 3px}
 }
-@media(pointer:coarse),(max-width:850px){#game[data-mode=explore] #touch #pad{display:grid}}
+@media(pointer:coarse),(max-width:850px){#game:is([data-mode=explore],[data-mode=roll],[data-mode=stride]) #touch #pad{display:grid}
+#game:is([data-mode=roll],[data-mode=stride]) #touch :is(#walk,#motion){display:none}}
 .touchPhone #game.recovering #topRight{display:flex}
 .touchPhone #game.recovering #topRight :is(#torch,#switchMode),
 .touchPhone #flight small,.touchPhone #switchMode kbd,.touchPhone #entryPanel kbd{display:none}
@@ -339,14 +340,13 @@ footer svg{width:15px}
  .touchPhone #warning{top:205px}
 }
 
-/* Site calendar, shared with Manado transfers. */
+/* Site calendar. */
 .conditions{gap:9px;grid-template-columns:minmax(0,1fr);padding:0 clamp(12px,2vw,32px)}
 #weather button{flex:1;padding-inline:5px}
 .diveTime{display:grid;grid-template-columns:1.2fr 1fr;gap:9px;min-width:0}
 .diveTime label{display:flex;align-items:center;gap:7px;color:#abccd6;font-size:12px;min-width:0;white-space:nowrap}
 .diveTime select{width:100%;color:#e1fff9;padding:6px 3px 6px 8px;font-size:14px;cursor:pointer;color-scheme:dark;font-variant-numeric:tabular-nums}
 .diveTime select:hover,.diveTime select:focus-visible{border-color:var(--mint)}
-.routeTime{margin:10px 0}
 .watch{border-left:2px solid var(--mint);padding-left:15px;margin:16px 0}
 .watch b{color:var(--mint)}
 .watch p{margin:5px 0}
@@ -514,18 +514,17 @@ footer svg{width:15px}
 .mapPin:is(.current,:hover,[aria-expanded=true]) .mapName{background:#062331ed;border-color:#94fce978}
 .atlasList{position:absolute;z-index:3;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;width:min(210px,49vw);max-width:calc(100% - 10px);cursor:default;background:#041e2ff7;padding:6px;border:1px solid #91e8e069;border-radius:14px;box-shadow:0 12px 36px #0007}
 .atlasRegion{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a5c5d2;padding:10px 10px 5px}
-.mapChoice,#routes{font-size:15px;display:flex;width:100%;justify-content:space-between;padding:10px;border-radius:8px;text-align:left;white-space:normal}
-.mapChoice:hover,#routes:hover{background:#23607166}
+.mapChoice{font-size:15px;display:flex;width:100%;justify-content:space-between;padding:10px;border-radius:8px;text-align:left;white-space:normal}
+.mapChoice:hover{background:#23607166}
 .mapChoice[aria-pressed=true]{color:var(--mint);background:#19586566}
 .mapChoice[aria-pressed=true]:after{content:"✓"}
-#routes{border-top:1px solid var(--line);color:var(--mint);margin-top:4px;font-size:14px}
 #mapTools{display:flex}
 #mapTools button+button{border-top:none;border-left:1px solid var(--line)}
 .atlasScale{order:-1;align-self:center;font-size:13px;font-variant-numeric:tabular-nums;color:#d4efef;width:53px;text-align:center}
 @media(max-width:700px),(max-height:490px){
  .mapName{font-size:12px;padding:5px 7px;letter-spacing:0}
  .mapName small{display:none}
- .mapChoice,#routes{padding:10px 7px;font-size:14px}
+ .mapChoice{padding:10px 7px;font-size:14px}
 }
 
 #panel.guideOpen{
@@ -617,87 +616,6 @@ footer svg{width:15px}
  #fieldGuide .guideBar{padding-left:16px}
  #fieldGuide .guideBar span{display:none}
 }
-
-dialog.routesOpen{width:min(770px,95vw);padding:22px 28px}
-.routesOpen h2{font-size:25px;margin:7px 0 14px}
-.northChart{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:linear-gradient(145deg,#0a3953,#082637)}
-.northChart svg{display:block;width:100%;max-height:40vh;stroke-linejoin:round}
-.northChart text{text-anchor:middle}
-.northChart .terrainNames{fill:#a5d6db88;font:italic 17px Georgia,serif;letter-spacing:.08em}
-.northChart .terrainNames text:first-child{font:12px Arial,sans-serif;letter-spacing:.21em}
-.northChart .leg,.stop path{fill:none;stroke:currentColor;stroke-width:1.45}
-.northChart .leg{opacity:.34;stroke-dasharray:4 4}
-.northChart .leg.lit{opacity:1;stroke-width:2.7;stroke-dasharray:none}
-.northChart .road,.legInfo .road{color:#ffcb88}
-.northChart .boat,.legInfo .boat{color:var(--mint)}
-.northChart .runner{fill:currentColor;stroke:#072e3e;stroke-width:1.2}
-.northChart .stop{color:#e4eef0}
-.stop path{opacity:.63}
-.stop circle{fill:#052b3e;stroke:currentColor;stroke-width:2.3}
-.stop text{font-size:17px;font-weight:bold;fill:currentColor;stroke:#082d3b;stroke-width:6;paint-order:stroke}
-.stop text[text-anchor=start]{text-anchor:start}
-.stop text[text-anchor=end]{text-anchor:end}
-.stop.selectable{cursor:pointer}
-.stop.going,.stop.selectable:hover{color:var(--mint)}
-.stop.going circle,.stop.here circle{fill:currentColor;stroke:#052b3e;stroke-width:1.35}
-.stop.going circle{r:6.6px;filter:drop-shadow(0 0 5px #85ffdf)}
-.northChart .key{font-size:12px;display:flex;align-items:center;gap:14px;padding:7px 14px;background:#031e2dbb;color:#c9e2e9}
-.key span:before{display:inline-block;content:"";width:16px;border-top:2px solid var(--mint);vertical-align:middle;margin-right:6px}
-.key span+span:before{border-color:#ffcb88}
-.key small{margin-left:auto;font-size:11px}
-.destinations{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}
-.destinations button{flex-direction:column;gap:5px;font-size:14px;align-items:start;border:1px solid var(--line);padding:11px 12px;border-radius:10px}
-.destinations small{font-size:12px}
-.destinations button:hover,.destinations [aria-pressed=true]{background:#163d46;color:var(--mint);border-color:#70f7dc}
-.legInfo,.depart{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
-.legInfo{padding:14px 0;font-size:14px}
-.legInfo span{font-size:13px}
-.depart select{border-radius:10px;height:45px;cursor:pointer}
-.depart #sail{flex:1;border-radius:10px}
-.transferNote{font-size:12px;line-height:1.5;margin-top:11px;color:#afc4cc}
-@media(prefers-reduced-motion:reduce){.runner{display:none}}
-@media(max-width:680px){
- dialog.routesOpen{padding:17px 13px}
- .destinations{grid-template-columns:1fr 1fr}
- .destinations button{padding:8px 10px;gap:2px}
- .depart select{font-size:14px;max-width:100%}
- .depart #sail{padding:0 8px;min-width:180px;font-size:14px}
- .northChart .key{gap:7px;padding:5px;font-size:11px}
- .key small{font-size:9px}
- .stop text{font-size:19px}
- .legInfo{font-size:13px}
-}
-@media(max-width:405px){.depart select{width:100%;height:36px}}
-@media(max-height:500px) and (min-width:630px){
- .routesOpen #routeBody{display:grid;grid-template-columns:1.24fr 1fr;align-items:center;gap:8px 12px}
- .northChart{grid-row:1 / 5}
- .destinations{grid-template-columns:1fr 1fr;margin:0}
- .destinations button{padding:6px;gap:2px}
- .destinations small,.northChart .key small{display:none}
- .legInfo{padding:0;font-size:12px}
- .depart #sail,.depart select{font-size:12px;padding:0 6px;height:38px}
- .transferNote{margin:0;font-size:11px}
-}
-#trip{gap:7px;color:var(--mint);margin-left:10px;font:14px Arial,sans-serif}
-#trip:hover{text-decoration:underline}
-#trip kbd{font-size:11px}
-@media(max-width:700px){
- #trip{margin-left:auto;font-size:12px}
- #trip kbd,#trip:not([hidden])+#position{display:none}
-}
-#transferBanner{position:absolute;top:17%;left:50%;transform:translateX(-50%);color:#e3fffa;font-size:16px;letter-spacing:.04em;text-align:center;pointer-events:none;line-height:1.55;max-width:80%;width:max-content;background:#041e2cd9;padding:10px 22px;border:1px solid var(--line);border-radius:14px}
-#transferBanner:empty,#game.minimal ~ #transferBanner,#game[hidden] ~ #transferBanner{display:none}
-@keyframes arrivalFade{0%,75%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:no-preference){#transferBanner{animation:arrivalFade 2.7s ease both}}
-@media(max-width:420px){
- #menu:has(#trip:not([hidden])) .location{font-size:11px}
- #menu:has(#trip:not([hidden])) #start{padding-inline:9px;font-size:14px}
-}
-.legAndRelief{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.legAndRelief canvas{display:block;width:34%;height:112px}
-@media(max-width:680px){
- .legAndRelief canvas{width:44%;height:105px}
-}
 </style>
 </head>
 <body>
@@ -749,12 +667,12 @@ dialog.routesOpen{width:min(770px,95vw);padding:22px 28px}
    </div>
   </div>
   <div class="launch">
-   <button id="start" class="primary">Start at surface<span data-icon="arrow"></span></button>
+   <button id="start" class="primary">Start on boat<span data-icon="arrow"></span></button>
    <div class="launchLinks"><button id="explore" data-icon="eye" title="Explore from the surface with a free camera">Explore</button>
     <button id="brief" data-icon="info">Site briefing</button></div>
   </div>
  </section>
- <footer><button id="prev" aria-label="Previous dive site" data-icon="prev"></button><span id="ordinal"></span><button id="next" aria-label="Next dive site" data-icon="next"></button><button id="trip" hidden><kbd>M</kbd> Manado routes ↗</button><span id="position"></span></footer>
+ <footer><button id="prev" aria-label="Previous dive site" data-icon="prev"></button><span id="ordinal"></span><button id="next" aria-label="Next dive site" data-icon="next"></button><span id="position"></span></footer>
 </div>
 <div id="game" hidden>
  <div id="look"></div>
@@ -772,7 +690,7 @@ dialog.routesOpen{width:min(770px,95vw);padding:22px 28px}
   <div class="meter"><i id="air"></i></div>
   <div id="detail"></div><div id="lungs"><i></i></div>
  </div>
- <div id="keys"><span><kbd>WASD</kbd> Swim&ensp;Mouse to look</span><span><kbd>Space</kbd> Inflate&ensp;<kbd>C</kbd> Vent BCD</span><span><kbd>E</kbd> Interact&ensp;<kbd>F</kbd> Light</span></div>
+ <div id="keys"><span><kbd>WASD</kbd> Swim&ensp;<kbd>Shift</kbd> Faster</span><span><kbd>Space</kbd> Ascend&ensp;<kbd>C</kbd> Descend</span><span><kbd>E</kbd> Interact&ensp;<kbd>F</kbd> Light</span></div>
  <div id="flight" hidden><strong>Explore</strong><span id="cameraDepth"></span><span id="travel"></span>
   <small>WASD Move · Space / C Rise / descend · Shift Fast · Alt Slow · Scroll Zoom</small>
  </div>
@@ -792,9 +710,8 @@ dialog.routesOpen{width:min(770px,95vw);padding:22px 28px}
  <output id="tuningStatus"></output>
  <div id="hint"></div>
 </div>
-<div id="transferBanner" role="status"></div>
 <dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="Close"></button></dialog>
 <div id="boot">Preparing the dive…</div>
-<script type="module" src="./play-ed18aaaedab799.js"></script>
+<script type="module" src="./play-07636684591401.js"></script>
 </body>
 </html>
