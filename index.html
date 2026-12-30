@@ -366,6 +366,22 @@ footer svg{width:15px}
  .launchLinks :is(#brief,#explore){font-size:12px;padding:1px 3px}
 }
 @media(pointer:coarse){#game[data-mode=explore] #touch #pad{display:grid}}
+.touchPhone #game.recovering #topRight{display:flex}
+.touchPhone #game.recovering #topRight :is(#torch,#switchMode),
+.touchPhone #flight small,.touchPhone #switchMode kbd,.touchPhone #entryPanel kbd{display:none}
+.touchPhone #game[data-mode=deck] #hint{display:block;top:72px;bottom:auto}
+.touchPhone #game[data-mode=deck] #hint:empty{display:none}
+.touchPhone #switchMode{font-size:12px;height:36px;padding:0 11px}
+.touchPhone #ladder{top:calc(204px + env(safe-area-inset-top));font-size:12px}
+.touchPhone #warning{top:calc(242px + env(safe-area-inset-top));font-size:12px}
+@media(max-width:540px){
+ .touchPhone #compass{left:24vw;transform:none;width:74px}
+ .touchPhone #ticks{width:100%}
+}
+@media(orientation:landscape){
+ .touchPhone #ladder{top:164px}
+ .touchPhone #warning{top:205px}
+}
 
 /* Keep the four overlapping chart anchors individually selectable. */
 .philippines{position:absolute;z-index:2;background:#021d2ca8;border:1px solid #aee5e628;border-radius:10px;padding:5px;width:max-content;box-shadow:0 5px 18px #00152033}
@@ -565,6 +581,6 @@ footer svg{width:15px}
 </div>
 <dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="Close"></button></dialog>
 <div id="boot">Preparing the dive…</div>
-<script type="module" src="./play-aa16340cee5988.js"></script>
+<script type="module" src="./play-e784febf281790.js"></script>
 </body>
 </html>
