@@ -367,6 +367,33 @@ footer svg{width:15px}
 }
 @media(pointer:coarse){#game[data-mode=explore] #touch #pad{display:grid}}
 
+/* Keep the four overlapping chart anchors individually selectable. */
+.philippines{position:absolute;z-index:2;background:#021d2ca8;border:1px solid #aee5e628;border-radius:10px;padding:5px;width:max-content;box-shadow:0 5px 18px #00152033}
+.philippines>div{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#afcfd9;padding:4px 10px 5px}
+.site.local{position:relative;transform:none;width:100%}
+.local .pinText{font-size:clamp(13px,1.04vw,18px);letter-spacing:.025em;padding:6px 10px;align-items:flex-start}
+.local small,.local .anchor:before{display:none}
+.local svg{transform-origin:0 50%;height:2px;top:-1px;opacity:.5;stroke-width:1.2;pointer-events:none}
+.local path{vector-effect:non-scaling-stroke}
+.local:not([aria-pressed=true]) i{width:7px;height:7px;left:-3px;top:-3px}
+@media(max-width:850px),(max-height:615px){
+ .philippines{padding:3px}
+ .philippines>div{font-size:9px;padding:3px 6px}
+ .local .pinText{font-size:12px;padding:4px 6px}
+}
+@media(max-height:490px),(max-width:420px){
+ .local .pinText{font-size:11px;padding:3px 4px}
+ .philippines>div{display:none}
+}
+@media(max-width:850px){
+ .site[data-site=wreck]{--dx:10px;--dy:56px}
+}
+@media(max-width:460px){
+ .site[data-site=kelp] .pinText{transform:translateX(-44px)}
+ .site[data-site=wreck]{--dx:5px;--dy:75px}
+}
+@media(max-height:490px) and (max-width:850px){.site[data-site=wreck]{--dy:16px}}
+
 #panel.guideOpen{
  width:min(1060px,94vw);max-height:94dvh;padding:0;border:1px solid #517978;border-radius:14px;
  background:linear-gradient(105deg,#163d42,#0a2b33);box-shadow:0 28px 90px #0009;
@@ -538,6 +565,6 @@ footer svg{width:15px}
 </div>
 <dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="Close"></button></dialog>
 <div id="boot">Preparing the dive…</div>
-<script type="module" src="./play-e9d71aa2e6b254.js"></script>
+<script type="module" src="./play-29fb0d528ddbb4.js"></script>
 </body>
 </html>
