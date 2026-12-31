@@ -265,11 +265,23 @@ footer svg{width:15px}
  .oceanLabel{display:none}
 }
 #look{cursor:crosshair}
+#panel:has(#apply){padding-block:22px}
+#dialogBody:has(#apply) h2{margin:10px 0 14px}
+#dialogBody:has(#apply) .tuning{margin-top:14px}
+#dialogBody:has(#apply) .tuning label{margin:11px 0 5px;gap:5px}
+#dialogBody:has(#apply) .buttons{position:sticky;bottom:-22px;margin:12px 0 -22px;padding:12px 0 18px;background:#051e2b;border-top:1px solid var(--line)}
 .tuning{border-top:1px solid var(--line);margin-top:22px;padding-top:4px;font-size:15px}
 .tuning label{display:grid;grid-template-columns:1fr auto;gap:8px;margin:16px 0 8px}
 .tuning input{width:100%;padding:0;accent-color:var(--mint);cursor:pointer;grid-column:1/-1;margin:0;height:20px}
 .tuning output{color:var(--mint);font-variant-numeric:tabular-nums}
 .tuning .note{font-size:13px}
+.visualStyle{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:14px 0 6px}
+.visualStyle kbd{margin-left:4px;color:#b8d1db}
+.visualStyle [role=group]{display:flex;flex:1 1 232px;gap:4px;padding:4px;border-radius:11px;background:#001722;border:1px solid var(--line)}
+.visualStyle button{flex:1;min-height:36px;border-radius:7px;color:#b8d1db;font-size:14px}
+.visualStyle button:hover{background:#ffffff12}
+.visualStyle button[aria-pressed=true]{background:#1c4651;box-shadow:0 0 0 1px #81ffe330;color:var(--mint);font-weight:bold}
+@media(pointer:coarse){.visualStyle button{min-height:44px}}
 #defaults{color:#adccd9;margin-top:8px;font-size:14px}
 #defaults:hover{color:var(--mint)}
 @media(max-width:760px){#settings{margin:0}}
@@ -717,6 +729,6 @@ footer svg{width:15px}
 </div>
 <dialog id="panel"><div id="dialogBody"></div><button class="round" id="close" data-icon="close" aria-label="Close"></button></dialog>
 <div id="boot">Preparing the dive…</div>
-<script type="module" src="./play-61b54fa4c5194e.js"></script>
+<script type="module" src="./play-cfb96147cc6cb8.js"></script>
 </body>
 </html>
